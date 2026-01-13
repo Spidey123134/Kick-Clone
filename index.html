@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Kick Clone - Chat Fijo y Estable</title>
+    <style>
+        :root {
+            --bg-black: #0b0e11;
+            --sidebar-bg: #191b1f;
+            --nav-bg: #000000;
+            --kick-green: #53fc18;
+            --text-gray: #adadb8;
+            --border-color: #232325;
+            --input-bg: #1a1c1e;
+        }
+
+        /* Bloqueamos el scroll de la página entera */
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        nav {
+            height: 60px;
+            background: var(--nav-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr 340px;
+            height: calc(100vh - 60px); /* Altura exacta restante */
+        }
+
+        /* --- CONTENIDO CENTRAL --- */
+        .video-content { padding: 20px; overflow-y: auto; }
+        .player-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- SECCIÓN DE CHAT (EL FIX ESTÁ AQUÍ) --- */
+        .chat-section {
+            background: var(--bg-black);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Ocupa el 100% de la columna */
+            overflow: hidden; /* Evita que el chat empuje la UI */
+        }
+
+        .chat-header {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            text-align: center;
+            flex-shrink: 0; /* No se mueve */
+        }
+
+        /* El contenedor de mensajes es el único que scrollea */
+        #chat-messages {
+            flex-grow: 1; 
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .msg { font-size: 13px; line-height: 1.4; word-wrap: break-word; }
+        .u-name { font-weight: bold; margin-right: 5px; }
+        .emote-risitas { height: 22px; vertical-align: middle; }
+
+        /* FOOTER INMOVIL ABAJO */
+        .chat-controls {
+            padding: 12px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-black);
+            flex-shrink: 0; /* Obliga a que se quede abajo */
+        }
+
+        .points-row {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .dorito { color: #f5841f; margin-right: 6px; font-size: 14px; }
+
+        .quick-emotes { display: flex; gap: 8px; margin-bottom: 10px; }
+        .emote-icon { width: 24px; height: 24px; cursor: pointer; }
+
+        .input-box {
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            border: 1px solid transparent;
+        }
+        .input-box:focus-within { border-color: var(--kick-green); }
+        #user-input { background: transparent; border: none; color: white; flex: 1; outline: none; font-size: 13px; }
+
+        .chat-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .live-stats { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: bold; }
+        
+        .btn-chat {
+            background: var(--kick-green);
+            color: black;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #chat-messages::-webkit-scrollbar { width: 4px; }
+        #chat-messages::-webkit-scrollbar-thumb { background: #333; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="color:var(--kick-green); font-weight:900; font-size:24px;">KICK</div>
+    <div style="font-size:13px; color:var(--text-gray);">Buscar...</div>
+    <div style="background:var(--kick-green); color:black; padding:5px 10px; border-radius:5px; font-size:12px; font-weight:bold;">Obtén KICKs</div>
+</nav>
+
+<div class="main-layout">
+    <aside style="background:var(--sidebar-bg); border-right:1px solid var(--border-color);"></aside>
+
+    <main class="video-content">
+        <div class="player-box">
+            <h2 style="color:#222;">REPRODUCTOR</h2>
+        </div>
+        <h1>Spreen ✅</h1>
+        <div style="color:var(--kick-green);">se re pico</div>
+    </main>
+
+    <aside class="chat-section">
+        <div class="chat-header">
+            <b>Mejores donadores de la semana</b>
+            <div style="color:#ffd700; margin-top:5px;">🥇 Luna112199: 2 sub</div>
+        </div>
+
+        <div id="chat-messages">
+            </div>
+
+        <div class="chat-controls">
+            <div class="points-row">
+                <span class="dorito">▼</span> 478.5 k
+                <span style="margin-left: auto; color: var(--text-gray);">ℹ️</span>
+            </div>
+
+            <div class="quick-emotes">
+                <span>👽</span><span>🐸</span><span>🍕</span><span>👺</span><span>🎧</span><span>🥦</span><span>🟢</span>
+            </div>
+
+            <div class="input-box">
+                <input type="text" id="user-input" placeholder="Enviar un mensaje" autocomplete="off">
+                <span style="cursor:pointer;">😊</span>
+            </div>
+
+            <div class="chat-footer">
+                <div class="live-stats">
+                    <span><span style="color: var(--kick-green);">●</span> 750</span>
+                    <span>🏪 0</span>
+                    <span style="color: var(--text-gray); font-size: 14px;">⚙️</span>
+                </div>
+                <button class="btn-chat" id="send-btn">Chat</button>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-messages');
+    const input = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // Emote de Risitas real que aparece en tus fotos
+    const risitas = '<img src="https://i.postimg.cc/85M3pXv6/risitas.png" class="emote-risitas">';
+
+    const botUsers = [
+        { n: 'naokkk15', c: '#00d1ff', b: '👑' },
+        { n: 'xCristalysx', c: '#ffd700', b: '💎' },
+        { n: 'medictoo', c: '#00ffff', b: '🛡️' },
+        { n: 'Fransalami', c: '#44ff44', b: '🛡️' },
+        { n: 'casandragonn', c: '#ff44ff', b: '💎' }
+    ];
+
+    const phrases = [
+        "POG", "OUSHET", "LOL", "PERO QUEEE", "iggg", "ESUNABANDA ESUNMONTON", 
+        "a", "a", "a", "jajaja", "LUL", "KEKW", risitas, risitas, "VAMOSSSS", "7777777"
+    ];
+
+    function addMessage(name, color, text, badge) {
+        const div = document.createElement('div');
+        div.className = 'msg';
+        div.innerHTML = `<span style="margin-right:4px; font-size:11px;">${badge}</span><span class="u-name" style="color:${color}">${name}:</span> ${text}`;
+        chatBox.appendChild(div);
+        
+        // Auto-scroll instantáneo
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // Limite de 80 mensajes para rendimiento
+        if(chatBox.childNodes.length > 80) chatBox.removeChild(chatBox.firstChild);
+    }
+
+    function sendMessage() {
+        if(input.value.trim() !== "") {
+            addMessage('Tú', '#53fc18', input.value, '👤');
+            input.value = "";
+        }
+    }
+
+    sendBtn.onclick = sendMessage;
+    input.onkeypress = (e) => { if(e.key === 'Enter') sendMessage(); };
+
+    // --- SPAM RÁPIDO (2 mensajes x segundo) ---
+    setInterval(() => {
+        const u = botUsers[Math.floor(Math.random()*botUsers.length)];
+        const p = phrases[Math.floor(Math.random()*phrases.length)];
+        addMessage(u.n, u.c, p, u.b);
+    }, 500);
+</script>
+
+</body>
+</html>
